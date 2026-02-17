@@ -1,56 +1,30 @@
-import { Link } from "@heroui/link";
-import { Snippet } from "@heroui/snippet";
-import { Code } from "@heroui/code";
-import { button as buttonStyles } from "@heroui/theme";
-
-import { siteConfig } from "@/config/site";
-import { title, subtitle } from "@/components/primitives";
-import { GithubIcon } from "@/components/icons";
+import { Board } from '@/components/game/Board';
+import { Dice } from '@/components/game/Dice';
 
 export default function Home() {
   return (
-    <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
-      <div className="inline-block max-w-xl text-center justify-center">
-        <span className={title()}>Make&nbsp;</span>
-        <span className={title({ color: "violet" })}>beautiful&nbsp;</span>
-        <br />
-        <span className={title()}>
-          websites regardless of your design experience.
-        </span>
-        <div className={subtitle({ class: "mt-4" })}>
-          Beautiful, fast and modern React UI library.
+    <main className="flex min-h-screen bg-[#1a1a1a] relative overflow-hidden">
+      {/* Background Texture/Overlay */}
+      <div className="absolute inset-0 bg-neo-wood-dark opacity-10 pointer-events-none z-0" />
+
+      {/* Main Content Area: Flex Row for Desktop */}
+      <div className="w-full h-screen flex flex-col md:flex-row items-center justify-center p-4 z-10 gap-8 relative">
+
+        {/* Board Container - Centered */}
+        <div className="w-full max-w-[90vw] md:w-[60vw] aspect-square flex items-center justify-center transition-all duration-500 order-1 md:order-2 shadow-2xl rounded-lg overflow-hidden">
+          <Board />
         </div>
+
+        {/* Dice Panel - Right Side Flex Item */}
+        <div className="hidden md:flex flex-col items-center justify-center h-full order-3 min-w-[250px] z-50 animate-in slide-in-from-right fade-in duration-700">
+          <Dice />
+        </div>
+
       </div>
 
-      <div className="flex gap-3">
-        <Link
-          isExternal
-          className={buttonStyles({
-            color: "primary",
-            radius: "full",
-            variant: "shadow",
-          })}
-          href={siteConfig.links.docs}
-        >
-          Documentation
-        </Link>
-        <Link
-          isExternal
-          className={buttonStyles({ variant: "bordered", radius: "full" })}
-          href={siteConfig.links.github}
-        >
-          <GithubIcon size={20} />
-          GitHub
-        </Link>
+      <div className="md:hidden fixed bottom-4 right-4 z-50 scale-75 origin-bottom-right">
+        <Dice />
       </div>
-
-      <div className="mt-8">
-        <Snippet hideCopyButton hideSymbol variant="bordered">
-          <span>
-            Get started by editing <Code color="primary">app/page.tsx</Code>
-          </span>
-        </Snippet>
-      </div>
-    </section>
+    </main>
   );
 }
